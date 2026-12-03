@@ -55,3 +55,12 @@ export function priceForMonthsKobo(monthlyKobo: number, months: number): number 
   if (!Number.isInteger(months) || months < 1 || months > 36) return null;
   return Math.floor(months / 12) * monthlyKobo * 10 + (months % 12) * monthlyKobo;
 }
+
+/** VAT rate on subscription invoices, in percent. Same as the backend default. */
+export const VAT_PERCENT = 7.5;
+
+/** Price, VAT and total in kobo. VAT is rounded to the nearest kobo, as on the invoice. */
+export function withVatKobo(subtotalKobo: number): { subtotal: number; vat: number; total: number } {
+  const vat = Math.round((subtotalKobo * VAT_PERCENT * 100) / 10000);
+  return { subtotal: subtotalKobo, vat, total: subtotalKobo + vat };
+}

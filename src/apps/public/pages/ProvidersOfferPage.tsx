@@ -32,8 +32,8 @@ const FEATURES = [
 ];
 
 const PAY_STEPS = [
-  "The provider transfers the monthly or yearly amount to Wellinovate Ltd, UBA, account number 1031330940.",
-  "A Wellinovate admin confirms the transfer and records the payment against the facility.",
+  "The provider receives an invoice by email when the account is approved and again when a paid period ends. It shows the price, 7.5% VAT and the total. The provider transfers the total to Wellinovate Ltd, UBA, account number 1031330940, and quotes the invoice number.",
+  "The provider sends the receipt of payment to inquiry@wellinovate.com or on WhatsApp to 09062002094. A Wellinovate admin confirms the transfer and records the payment against the facility.",
   "The paid period starts from that record. A monthly payment covers one month. A yearly payment covers twelve.",
   "There is no free trial. The first payment is due when the account is approved, and the facility has 3 to 5 days of grace from then. After each paid period ends, the same grace applies. After grace, the account is suspended until the next payment is recorded.",
 ];
@@ -120,7 +120,7 @@ export function ProvidersOfferPage() {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">Pricing</h2>
             <p className="text-slate-600 leading-8 mb-4">
-              Prices are per facility. Patients pay nothing.
+              Prices are per facility and exclude VAT. VAT at 7.5% is added on the invoice. Patients pay nothing.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
