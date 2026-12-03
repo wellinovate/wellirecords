@@ -216,6 +216,7 @@ export default function WelliFooter() {
               <li><Link to="/#solutions">Solutions</Link></li>
               <li><Link to="/#proof">Pricing</Link></li>
               <li><Link to="/partners">Partners</Link></li>
+              <li><Link to="/providers">For labs and pharmacies</Link></li>
             </ul>
           </div>
 
