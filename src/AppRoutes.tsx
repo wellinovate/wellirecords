@@ -439,6 +439,11 @@ const BillingDashboardPage = lazy(() =>
     default: m.BillingDashboardPage,
   })),
 );
+const ProviderSubscriptionsPage = lazy(() =>
+  import("@/apps/admin/pages/ProviderSubscriptionsPage").then((m) => ({
+    default: m.ProviderSubscriptionsPage,
+  })),
+);
 const SubscriptionPlansPage = lazy(() =>
   import("@/apps/admin/pages/SubscriptionPlansPage").then((m) => ({
     default: m.SubscriptionPlansPage,
@@ -784,6 +789,7 @@ export function AppRoutes() {
           <Route path="facilities/:id" element={<FacilityRegistryPage />} />
           <Route path="billing" element={<BillingDashboardPage />} />
           <Route path="plans" element={<SubscriptionPlansPage />} />
+          <Route path="subscriptions" element={<ProviderSubscriptionsPage />} />
           <Route path="invoices" element={<BillingDashboardPage />} />
           <Route
             path="notification-templates"
