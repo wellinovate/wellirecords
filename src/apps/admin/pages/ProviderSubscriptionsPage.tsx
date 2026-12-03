@@ -4,6 +4,8 @@ import {
   SubscriptionState,
   listSubscriptions,
   priceForMonthsKobo,
+  withVatKobo,
+  VAT_PERCENT,
   recordSubscriptionPayment,
 } from "@/shared/api/adminSubscriptionApi";
 
@@ -174,6 +176,7 @@ function RecordPaymentModal({
   const [err, setErr] = useState("");
 
   const expected = priceForMonthsKobo(sub.amountKobo, months);
+  const amounts = expected === null ? null : withVatKobo(expected);
   const valid = expected !== null && reference.trim().length >= 3;
 
   const submit = async () => {
@@ -243,9 +246,9 @@ function RecordPaymentModal({
 
         <div className="text-sm" style={{ color: "#9ca3af" }}>
           Amount due for {months} {months === 1 ? "month" : "months"}:{" "}
-          <span className="font-bold" style={{ color: "#e5e7eb" }}>{expected === null ? "-" : naira(expected)}</span>
+          <span className="font-bold" style={{ color: "#e5e7eb" }}>{amounts ? naira(amounts.total) : "-"}</span>
           <div className="text-xs mt-1" style={{ color: "#6b7280" }}>
-            Check the transfer matches this amount before you record it. The amount is stored from the plan price.
+            {amounts ? `${naira(amounts.subtotal)} + VAT ${VAT_PERCENT}% ${naira(amounts.vat)}. ` : ""}Check the transfer matches this total before you record it. If the reference contains the invoice number, that invoice is marked paid.
           </div>
         </div>
 
