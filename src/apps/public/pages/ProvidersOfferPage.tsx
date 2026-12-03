@@ -188,6 +188,17 @@ export function ProvidersOfferPage() {
                 +234 805 335 5504
               </a>
             </div>
+            <p className="text-slate-600 leading-8 mt-4">
+              Customer care line:{" "}
+              <a href="tel:+2349062002094" className="font-semibold text-[#1e3a8a] hover:underline">
+                09062002094
+              </a>
+              . It is also on{" "}
+              <a href="https://wa.me/2349062002094" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1e3a8a] hover:underline">
+                WhatsApp
+              </a>
+              .
+            </p>
           </section>
         </div>
       </main>
