@@ -1050,6 +1050,15 @@ function LandingFooter() {
 
               <li>
                 <Link
+                  to="/providers"
+                  className="transition-colors hover:text-[#1F4E79]"
+                >
+                  For Labs &amp; Pharmacies
+                </Link>
+              </li>
+
+              <li>
+                <Link
                   to="/api"
                   className="transition-colors hover:text-[#1F4E79]"
                 >
