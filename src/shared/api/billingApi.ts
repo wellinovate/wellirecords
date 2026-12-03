@@ -18,24 +18,24 @@ export const MOCK_PLANS: SubscriptionPlan[] = [
         isActive: true,
     },
     {
-        id: 'plan_facility_basic', name: 'Facility Basic', target: 'facility',
-        priceMonthly: 2500000, priceAnnual: 25000000,  // ₦25,000 / month
+        id: 'plan_facility_laboratory', name: 'Laboratory', target: 'facility',
+        priceMonthly: 3000000, priceAnnual: 30000000,  // ₦30,000 / month; ₦300,000 / year
         maxSeats: 5, maxStorageGB: 50,
-        features: ['Up to 5 staff seats', 'Patient Queue', 'SOAP Notes', 'Lab Orders', 'E-Prescriptions'],
+        features: ['Walk-in registration', 'Lab order workflow with second-person approval', 'Result release with in-app notice and SMS'],
         isActive: true,
     },
     {
-        id: 'plan_facility_professional', name: 'Facility Professional', target: 'facility',
-        priceMonthly: 7500000, priceAnnual: 75000000,  // ₦75,000 / month
+        id: 'plan_facility_pharmacy', name: 'Pharmacy', target: 'facility',
+        priceMonthly: 3000000, priceAnnual: 30000000,  // ₦30,000 / month; ₦300,000 / year
+        maxSeats: 5, maxStorageGB: 50,
+        features: ['Walk-in registration', 'Dispensed medications added to the patient record', 'Dispense notice by in-app message and SMS'],
+        isActive: true,
+    },
+    {
+        id: 'plan_facility_hospital', name: 'Hospital', target: 'facility',
+        priceMonthly: 5000000, priceAnnual: 50000000,  // ₦50,000 / month; ₦500,000 / year
         maxSeats: 25, maxStorageGB: 500,
-        features: ['Up to 25 staff seats', 'All Basic features', 'Telehealth Module', 'Referral Network', 'Branch Management', 'API Integrations', 'Audit Logs'],
-        isActive: true,
-    },
-    {
-        id: 'plan_facility_enterprise', name: 'Facility Enterprise', target: 'facility',
-        priceMonthly: 20000000, priceAnnual: 200000000,  // ₦200,000 / month
-        maxSeats: null, maxStorageGB: 5000,
-        features: ['Unlimited seats', 'All Professional features', 'Dedicated Account Manager', 'Custom SLA', 'FHIR API Access', 'Public Health Reporting', 'Multi-Region Storage'],
+        features: ['Patient queue', 'SOAP notes', 'Lab orders', 'E-prescriptions'],
         isActive: true,
     },
 ];
