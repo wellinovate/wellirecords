@@ -15,6 +15,7 @@ function PageLoader() {
 // ─── Public Pages (small — kept eager) ───────────────────────────────────────
 import { HowItWorksPage } from "@/apps/public/pages/HowItWorksPage";
 import { PartnersPage } from "@/apps/public/pages/PartnersPage";
+import { ProvidersOfferPage } from "@/apps/public/pages/ProvidersOfferPage";
 import { SecurityPage } from "@/apps/public/pages/SecurityPage";
 import { PrivacyPolicyPage } from "@/apps/public/pages/PrivacyPolicyPage";
 import { TermsOfServicePage } from "@/apps/public/pages/TermsOfServicePage";
@@ -586,6 +587,7 @@ export function AppRoutes() {
         <Route path="/home" element={<LandingPages />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/partners" element={<PartnersPage />} />
+        <Route path="/providers" element={<ProvidersOfferPage />} />
         <Route path="/security" element={<SecurityPage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsOfServicePage />} />

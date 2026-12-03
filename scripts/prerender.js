@@ -48,6 +48,7 @@ const routes = [
   '/home',
   '/how-it-works',
   '/partners',
+  '/providers',
   '/security',
   '/privacy',
   '/terms',
