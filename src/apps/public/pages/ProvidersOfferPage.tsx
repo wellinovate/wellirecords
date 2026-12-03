@@ -35,7 +35,7 @@ const PAY_STEPS = [
   "The provider transfers the monthly or yearly amount to Wellinovate Ltd, UBA, account number 1031330940.",
   "A Wellinovate admin confirms the transfer and records the payment against the facility.",
   "The paid period starts from that record. A monthly payment covers one month. A yearly payment covers twelve.",
-  "When the period ends, the facility has 3 to 5 days of grace. After that the account is suspended until the next payment is recorded.",
+  "There is no free trial. The first payment is due when the account is approved, and the facility has 3 to 5 days of grace from then. After each paid period ends, the same grace applies. After grace, the account is suspended until the next payment is recorded.",
 ];
 
 const LIMITS = [
