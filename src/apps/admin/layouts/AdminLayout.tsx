@@ -29,6 +29,7 @@ const ADMIN_NAV = [
         items: [
             { label: 'Revenue Dashboard', to: '/admin/billing', icon: CreditCard },
             { label: 'Subscription Plans', to: '/admin/plans', icon: FileText },
+            { label: 'Provider Subscriptions', to: '/admin/subscriptions', icon: CreditCard },
             { label: 'Invoices', to: '/admin/invoices', icon: FileText },
         ],
     },
