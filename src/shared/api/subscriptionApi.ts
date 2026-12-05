@@ -8,6 +8,8 @@ export interface SubscriptionStatus {
   periodEnd: string | null;
   graceEndsAt: string | null;
   daysLeft: number | null;
+  monthlyTotalKobo?: number | null; // VAT included
+  yearlyTotalKobo?: number | null; // VAT included
 }
 
 export async function getMySubscription(): Promise<SubscriptionStatus> {
@@ -19,8 +21,8 @@ export async function getMySubscription(): Promise<SubscriptionStatus> {
 
 const authHeaders = () => ({ headers: { Authorization: `Bearer ${Cookies.get("accessToken")}` } });
 
-export async function startSubscriptionCheckout(): Promise<{ authorizationUrl: string; amountKobo: number }> {
-  const { data } = await api.post(`${apiUrl}/api/v1/subscriptions/me/checkout`, {}, authHeaders());
+export async function startSubscriptionCheckout(interval: "monthly" | "yearly" = "monthly"): Promise<{ authorizationUrl: string; amountKobo: number }> {
+  const { data } = await api.post(`${apiUrl}/api/v1/subscriptions/me/checkout`, { interval }, authHeaders());
   return data.data;
 }
 
