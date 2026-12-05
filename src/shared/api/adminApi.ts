@@ -124,6 +124,19 @@ function saveData(key: string, data: any) {
 // ─── adminApi ─────────────────────────────────────────────────────────────────
 
 export const adminApi = {
+    /** Removes the NIN link and verified status from the account with this email, so the real owner can verify. */
+    async releaseNinLink(email: string): Promise<{ released: boolean; hadLink: boolean }> {
+        const token = Cookies.get('accessToken');
+        const res = await fetch(`${apiUrl}/api/v1/admin/identity/nin/release`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            credentials: 'include',
+            body: JSON.stringify({ email }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json?.message || 'Could not release the link.');
+        return json.data;
+    },
     async getVerifications(status?: VerificationRequest['status']): Promise<VerificationRequest[]> {
         const token = Cookies.get('accessToken');
         const url = status

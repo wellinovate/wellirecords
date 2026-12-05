@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { adminApi } from '@/shared/api/adminApi';
 import {
     Users, UserPlus, Activity, ShieldCheck,
     Search, Filter, MoreVertical, CheckCircle2,
@@ -65,6 +66,68 @@ function StatusChip({ status }: { status: AccountStatus | VerificationStatus }) 
     );
 }
 
+// Support tool: frees a NIN that is linked to the wrong account, so the real owner can verify.
+// Use it only after support has confirmed who the owner is. The action is logged with the admin's id.
+function ReleaseNinCard() {
+    const [email, setEmail] = useState('');
+    const [confirming, setConfirming] = useState(false);
+    const [busy, setBusy] = useState(false);
+    const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+
+    const release = async () => {
+        setBusy(true);
+        setResult(null);
+        try {
+            const r = await adminApi.releaseNinLink(email.trim());
+            setResult({ ok: true, text: r.hadLink ? 'The NIN link was released. The owner can verify again.' : 'That account had no NIN link. Nothing changed.' });
+            setEmail('');
+        } catch (e: any) {
+            setResult({ ok: false, text: e?.message || 'Could not release the link.' });
+        } finally {
+            setBusy(false);
+            setConfirming(false);
+        }
+    };
+
+    return (
+        <div className="p-5 rounded-2xl" style={{ background: '#111827', border: '1px solid var(--sa-border)' }}>
+            <div className="text-sm font-bold mb-1" style={{ color: '#e2e8f0' }}>Release a NIN link</div>
+            <p className="text-xs mb-3" style={{ color: 'var(--sa-muted)' }}>
+                Removes the NIN link and verified status from one patient account, so the real owner can verify. Confirm who the owner is first.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                    type="email"
+                    placeholder="Patient email on the wrongly linked account"
+                    value={email}
+                    onChange={(e) => { setEmail(e.target.value); setConfirming(false); setResult(null); }}
+                    className="flex-1 text-sm rounded-xl px-4 py-2 outline-none placeholder:text-slate-600"
+                    style={{ background: '#080e20', color: '#e2e8f0', border: '1px solid rgba(255,255,255,0.1)' }}
+                />
+                {!confirming ? (
+                    <button type="button" disabled={!email.trim() || busy} onClick={() => setConfirming(true)}
+                        className="px-4 py-2 rounded-xl text-sm font-bold disabled:opacity-50" style={{ background: 'rgba(239,68,68,0.15)', color: '#f87171', border: '1px solid rgba(239,68,68,0.3)' }}>
+                        Release link
+                    </button>
+                ) : (
+                    <div className="flex gap-2">
+                        <button type="button" disabled={busy} onClick={release}
+                            className="px-4 py-2 rounded-xl text-sm font-bold disabled:opacity-50" style={{ background: '#ef4444', color: '#fff' }}>
+                            {busy ? 'Releasing...' : 'Yes, release'}
+                        </button>
+                        <button type="button" disabled={busy} onClick={() => setConfirming(false)}
+                            className="px-4 py-2 rounded-xl text-sm font-bold" style={{ color: 'var(--sa-muted)' }}>
+                            Cancel
+                        </button>
+                    </div>
+                )}
+            </div>
+            {confirming && <p className="text-xs mt-2" style={{ color: '#f59e0b' }}>Release the NIN link for {email.trim()}? Their verified status is removed.</p>}
+            {result && <p role="status" className="text-xs mt-2" style={{ color: result.ok ? '#10b981' : '#f87171' }}>{result.text}</p>}
+        </div>
+    );
+}
+
 // --- Main Component ---
 
 export function SuperAdminPlatformUsers() {
@@ -86,6 +149,8 @@ export function SuperAdminPlatformUsers() {
                 <MetricCard title="Active Today" value="0" change="—" timeframe="yesterday" icon={Activity} trend="neutral" />
                 <MetricCard title="Pending Verifications" value="0" change="—" timeframe="today" icon={ShieldCheck} trend="neutral" />
             </div>
+
+            <ReleaseNinCard />
 
             {/* Main Table Card */}
             <div className="rounded-2xl flex flex-col overflow-hidden" style={{ background: '#111827', border: '1px solid var(--sa-border)' }}>
