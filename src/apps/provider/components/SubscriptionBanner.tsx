@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { getMySubscription, startSubscriptionCheckout, verifySubscriptionPayment, type SubscriptionStatus } from "@/shared/api/subscriptionApi";
 
+const naira = (kobo: number) => `₦${(kobo / 100).toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;
+
 const fmt = (d?: string | null) =>
   d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
 
@@ -30,11 +32,11 @@ export function SubscriptionBanner() {
     return () => { cancelled = true; };
   }, []);
 
-  const pay = async () => {
+  const pay = async (interval: "monthly" | "yearly") => {
     setPaying(true);
     setMessage("");
     try {
-      const { authorizationUrl } = await startSubscriptionCheckout();
+      const { authorizationUrl } = await startSubscriptionCheckout(interval);
       window.location.href = authorizationUrl;
     } catch (e: any) {
       setMessage(e?.response?.data?.message || "Could not start the payment. Try again or contact support@wellirecord.com.");
@@ -66,8 +68,11 @@ export function SubscriptionBanner() {
         </>
       )}
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={pay} disabled={paying} className="rounded-lg bg-white/90 px-3 py-1.5 text-sm font-semibold text-slate-900 disabled:opacity-60">
-          {paying ? "Opening payment..." : "Pay now"}
+        <button type="button" onClick={() => pay("monthly")} disabled={paying} className="rounded-lg bg-white/90 px-3 py-1.5 text-sm font-semibold text-slate-900 disabled:opacity-60">
+          {paying ? "Opening payment..." : sub.monthlyTotalKobo ? `Pay 1 month, ${naira(sub.monthlyTotalKobo)}` : "Pay 1 month"}
+        </button>
+        <button type="button" onClick={() => pay("yearly")} disabled={paying} className="rounded-lg border border-white/60 px-3 py-1.5 text-sm font-semibold disabled:opacity-60">
+          {sub.yearlyTotalKobo ? `Pay 12 months, ${naira(sub.yearlyTotalKobo)}` : "Pay 12 months"}
         </button>
         {message && <span>{message}</span>}
       </div>
